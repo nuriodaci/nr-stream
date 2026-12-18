@@ -85,6 +85,18 @@ android {
     }
 
     signingConfigs {
+        // nr-stream release key, the paths and passwords live in local.properties (not in git)
+        val nrsProps = gradleLocalProperties(rootDir, project.providers)
+        val nrsStore = nrsProps.getProperty("nrs.storeFile")
+        if (nrsStore != null && File(nrsStore).exists()) {
+            create("nrstream") {
+                storeFile = File(nrsStore)
+                storePassword = nrsProps.getProperty("nrs.storePassword")
+                keyAlias = nrsProps.getProperty("nrs.keyAlias")
+                keyPassword = nrsProps.getProperty("nrs.keyPassword")
+            }
+        }
+
         // We just use SIGNING_KEY_ALIAS here since it won't change
         // so won't kill the configuration cache.
         if (System.getenv("SIGNING_KEY_ALIAS") != null) {
@@ -103,13 +115,17 @@ android {
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.lagradost.cloudstream3"
+        // Own id, so it can be installed next to the real CloudStream
+        applicationId = "com.nuriodaci.nrstream"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = libs.versions.versionCode.get().toInt()
-        versionName = libs.versions.versionName.get()
+        versionName = "1.0"
 
         manifestPlaceholders["target_sdk_version"] = libs.versions.targetSdk.get()
+
+        // Turkish only
+        androidResources.localeFilters += listOf("tr")
 
         // Reads local.properties
         val localProperties = gradleLocalProperties(rootDir, project.providers)
@@ -144,6 +160,9 @@ android {
 
     buildTypes {
         release {
+            if (signingConfigs.names.contains("nrstream")) {
+                signingConfig = signingConfigs.getByName("nrstream")
+            }
             isDebuggable = false
             isMinifyEnabled = false
             isShrinkResources = false

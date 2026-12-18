@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lt_bg">#0B0D11</color>
+    <color name="lt_panel">#12151B</color>
+    <color name="lt_divider">#1F242C</color>
+    <color name="lt_focus">#2F6FED</color>
+    <color name="lt_active">#1C222D</color>
+    <color name="lt_text">#ECEFF4</color>
+    <color name="lt_text_dim">#8A93A3</color>
+    <color name="lt_accent">#5AA2FF</color>
+    <color name="lt_fav">#FFC233</color>
+    <color name="lt_logo_bg">#1A1E26</color>
+</resources>

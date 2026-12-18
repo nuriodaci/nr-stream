@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="60dp"
+    android:layout_marginBottom="2dp"
+    android:background="@drawable/lt_item_bg"
+    android:focusable="true"
+    android:focusableInTouchMode="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingEnd="18dp">
+
+    <TextView
+        android:id="@+id/ch_number"
+        android:layout_width="52dp"
+        android:layout_height="wrap_content"
+        android:duplicateParentState="true"
+        android:gravity="end"
+        android:textColor="@color/lt_dim_text"
+        android:textSize="16sp"
+        tools:text="12" />
+
+    <ImageView
+        android:id="@+id/ch_logo"
+        android:layout_width="68dp"
+        android:layout_height="42dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/lt_logo_bg"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/ch_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/lt_text"
+            android:textSize="18sp"
+            tools:text="beIN Sports 1" />
+
+        <TextView
+            android:id="@+id/ch_sub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:duplicateParentState="true"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/lt_dim_text"
+            android:textSize="13sp"
+            android:visibility="gone"
+            tools:text="Spor"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/ch_fav"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_baseline_star_24"
+        android:visibility="gone"
+        app:tint="@color/lt_fav"
+        tools:visibility="visible" />
+</LinearLayout>

@@ -239,7 +239,8 @@ object CommonActivity {
 
     fun Context.updateLocale() {
         val settingsManager = PreferenceManager.getDefaultSharedPreferences(this)
-        val localeCode = settingsManager.getString(getString(R.string.locale_key), null)
+        // Turkish only app: always Turkish unless set otherwise
+        val localeCode = settingsManager.getString(getString(R.string.locale_key), null) ?: "tr"
         setLocale(this, localeCode)
     }
 
@@ -275,7 +276,9 @@ object CommonActivity {
 
         // Ask for notification permissions on Android 13
         // Not while biometric locked, the dialog cancels the biometric prompt
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+        // Live TV only: no downloads or subscriptions, so never ask
+        @Suppress("KotlinConstantConditions")
+        if (false && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             !isAuthEnabled(componentActivity) &&
             ContextCompat.checkSelfPermission(
                 componentActivity,

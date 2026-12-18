@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nrs_app_name" translatable="false">nr-stream</string>
+    <string name="lt_title" translatable="false">nr-stream</string>
+    <string name="lt_search" translatable="false">Ara</string>
+    <string name="lt_favorites" translatable="false">Favoriler</string>
+    <string name="lt_search_hint" translatable="false">Kanal adı yaz</string>
+    <string name="lt_retry" translatable="false">Tekrar dene</string>
+    <string name="lt_loading" translatable="false">Kanallar yükleniyor…</string>
+    <string name="lt_installing" translatable="false">Kanal listesi hazırlanıyor…</string>
+    <string name="lt_no_source" translatable="false">Kanal kaynağı yüklenemedi. İnternet bağlantısını kontrol edip tekrar dene.</string>
+    <string name="lt_empty" translatable="false">Bu kategoride kanal yok.</string>
+    <string name="lt_fav_empty" translatable="false">Henüz favori kanal yok.\nBir kanalda OK tuşunu basılı tutarak ekleyebilirsin.</string>
+    <string name="lt_search_empty" translatable="false">Aramak için kanal adı yaz.</string>
+    <string name="lt_search_none" translatable="false">Sonuç bulunamadı.</string>
+    <string name="lt_fav_added" translatable="false">Favorilere eklendi: %s</string>
+    <string name="lt_fav_removed" translatable="false">Favorilerden çıkarıldı: %s</string>
+    <string name="lt_channels" translatable="false">%d kanal</string>
+    <string name="lt_update" translatable="false">Listeyi Yenile</string>
+    <string name="lt_updating" translatable="false">Liste yenileniyor…</string>
+</resources>

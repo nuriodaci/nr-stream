@@ -506,7 +506,9 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                 R.id.navigation_player
             ).contains(destination.id)
 
-        val isNavVisible = listOf(
+        // Live TV only: the screen has its own category list, no navigation bar
+        @Suppress("KotlinConstantConditions")
+        val isNavVisible = false && listOf(
             R.id.navigation_home,
             R.id.navigation_search,
             R.id.navigation_library,
@@ -1764,7 +1766,9 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
 
             val navProfileRoot = findViewById<LinearLayout>(R.id.nav_footer_root)
 
-            if (isLayout(TV or EMULATOR)) {
+            // Live TV only: no accounts, and no HomeViewModel loading the old home page
+            @Suppress("KotlinConstantConditions")
+            if (false && isLayout(TV or EMULATOR)) {
                 val navProfilePic = findViewById<ImageView>(R.id.nav_footer_profile_pic)
                 val navProfileCard = findViewById<CardView>(R.id.nav_footer_profile_card)
 
@@ -1909,10 +1913,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         }*/
 
 
-        if (!checkWrite()) {
-            requestRW()
-            if (checkWrite()) return
-        }
+        // Live TV only: no local files or downloads, so no storage permission prompt
         //CastButtonFactory.setUpMediaRouteButton(this, media_route_button)
 
         // THIS IS CURRENTLY REMOVED BECAUSE HIGHER VERS OF ANDROID NEEDS A NOTIFICATION
@@ -2016,16 +2017,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
             migrateResumeWatching()
         }
 
-        main {
-            val channelId =
-                TvChannelUtils.getChannelId(this@MainActivity, getString(R.string.app_name))
-            if (channelId == null) {
-                Log.d("TvChannel", "Channel not found, creating")
-                TvChannelUtils.createTvChannel(this@MainActivity)
-            } else {
-                Log.d("TvChannel", "Channel ID: $channelId")
-            }
-        }
+        // Live TV only: no "continue watching" channel on the TV launcher
 
         getKey<String>(USER_SELECTED_HOMEPAGE_API)?.let { homepage ->
             DataStoreHelper.currentHomePage = homepage
@@ -2033,17 +2025,9 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         }
 
         try {
+            // Live TV only: no setup wizard, the live TV plugin is installed automatically
             if (getKey<Boolean>(HAS_DONE_SETUP_KEY, false) != true) {
-                navController.navigate(R.id.navigation_setup_language)
-                // If no plugins bring up extensions screen
-            } else if (PluginManager.getPluginsOnline().isEmpty()
-                && PluginManager.getPluginsLocal().isEmpty()
-//                && PREBUILT_REPOSITORIES.isNotEmpty()
-            ) {
-                navController.navigate(
-                    R.id.navigation_setup_extensions,
-                    SetupFragmentExtensions.newInstance(false)
-                )
+                setKey(HAS_DONE_SETUP_KEY, true)
             }
         } catch (e: Exception) {
             logError(e)

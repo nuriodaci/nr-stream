@@ -67,7 +67,6 @@ import com.lagradost.cloudstream3.utils.DataStoreHelper
 import com.lagradost.cloudstream3.utils.UIHelper.hideKeyboard
 import com.lagradost.cloudstream3.utils.UIHelper.hideSystemUI
 import com.lagradost.cloudstream3.utils.UIHelper.popCurrentPage
-import com.lagradost.cloudstream3.utils.UIHelper.showSystemUI
 import com.lagradost.cloudstream3.utils.UserPreferenceDelegate
 import com.lagradost.cloudstream3.utils.videoskip.VideoSkipStamp
 import java.net.SocketTimeoutException
@@ -455,7 +454,8 @@ class PlayerView @JvmOverloads constructor(
     fun exitFullscreen() {
         val activity = context as? Activity
         gestureHelper.resetZoomToDefault()
-        activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_USER
+        // nr-stream: the whole app is landscape only
+        activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         // Simply resets brightness and notch settings that might have been overridden.
         val lp = activity?.window?.attributes
         lp?.screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
@@ -463,7 +463,8 @@ class PlayerView @JvmOverloads constructor(
             lp?.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT
         }
         activity?.window?.attributes = lp
-        activity?.showSystemUI()
+        // nr-stream: the app is always full screen, never show the clock/battery bar again
+        activity?.hideSystemUI()
     }
 
     fun onStop() {
@@ -767,12 +768,8 @@ class PlayerView @JvmOverloads constructor(
      * and [autoPlayerRotateEnabled].  TV/emulator always returns sensor-landscape.
      * Host fragments call this from [Callbacks.playerDimensionsLoaded] to apply rotation.
      */
-    fun dynamicOrientation(): Int {
-        if (isLayout(TV or EMULATOR)) return ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-        return if (autoPlayerRotateEnabled && isVerticalOrientation)
-            ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
-        else ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-    }
+    // nr-stream: landscape only, also for vertical videos
+    fun dynamicOrientation(): Int = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
 
     /** Event dispatch */
 

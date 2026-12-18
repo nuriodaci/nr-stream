@@ -11,6 +11,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.Toast
+import android.content.pm.ActivityInfo
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -129,13 +130,20 @@ class LiveTvFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         activity?.let { act ->
-            hideSystemBars(act)
+            enforceTvWindow()
             LiveTvRepository.checkForUpdate(act)
         }
     }
 
-    /** Full screen like a TV app: no clock, battery or navigation bar on top of the list. */
-    private fun hideSystemBars(act: android.app.Activity) {
+    /**
+     * Like a TV app: always landscape, no clock, battery or navigation bar on top of the list.
+     */
+    private fun enforceTvWindow() {
+        if (!isResumed) return
+        val act = activity ?: return
+        if (act.requestedOrientation != ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE) {
+            act.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        }
         val window = act.window ?: return
         WindowCompat.getInsetsController(window, window.decorView).apply {
             systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE

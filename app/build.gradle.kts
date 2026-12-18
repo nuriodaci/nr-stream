@@ -119,8 +119,8 @@ android {
         applicationId = "com.nuriodaci.nrstream"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = libs.versions.versionCode.get().toInt()
-        versionName = "1.0"
+        versionCode = 69 // nr-stream 1.1, keep increasing
+        versionName = "1.1"
 
         manifestPlaceholders["target_sdk_version"] = libs.versions.targetSdk.get()
 

@@ -385,18 +385,9 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
         activity.requestedOrientation = orientation
     }
 
+    // nr-stream: landscape only, never rotate to portrait
     private fun toggleOrientationWithSensor(activity: Activity) {
-        val currentOrientation = activity.resources.configuration.orientation
-        val orientation: Int = when (currentOrientation) {
-            Configuration.ORIENTATION_LANDSCAPE ->
-                ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
-
-            Configuration.ORIENTATION_PORTRAIT ->
-                ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-
-            else -> playerHostView?.dynamicOrientation() ?: return
-        }
-        activity.requestedOrientation = orientation
+        activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
     }
 
     private fun lockOrientation(activity: Activity) {
@@ -1467,8 +1458,8 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
                     restoreCompressorSettings()
                 }
                 playerResizeBtt.isVisible = playerResizeEnabled
-                playerRotateBtt.isVisible =
-                    if (isLayout(TV or EMULATOR)) false else playerRotateEnabled
+                // nr-stream: landscape only, no rotate button
+                playerRotateBtt.isVisible = false
                 if (hideControlsNames) {
                     hideControlsNames()
                 }

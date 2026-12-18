@@ -1307,13 +1307,9 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                 padTop = false
             )
 
-            composeView.apply {
-                setContent {
-                    CloudStreamThemeAppSettings {
-                        MainActivityScreen.Content()
-                    }
-                }
-            }
+            // nr-stream: no app updates. This view only hosts the GitHub app updater
+            // (it searches CloudStream releases on every start), so it is never set up.
+            // Only the live TV plugin is updated.
         }
 
         // overscan

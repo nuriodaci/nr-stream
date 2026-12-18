@@ -166,7 +166,8 @@
         <activity
             android:name=".ui.account.AccountSelectActivity2"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden"
-            android:exported="true">
+            android:exported="true"
+            android:screenOrientation="sensorLandscape">
             <intent-filter android:exported="true">
                 <action android:name="android.intent.action.MAIN" />
 
